@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding World</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#212121;
+            color:white;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#171717;
+            padding:20px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 25px;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:#10a37f;
+        }
+
+        .container{
+            margin-top:100px;
+        }
+
+        h1{
+            font-size:60px;
+        }
+
+        input{
+            width:500px;
+            max-width:80%;
+            padding:15px;
+            border:none;
+            border-radius:25px;
+            font-size:18px;
+            margin-top:20px;
+        }
+
+        button{
+            padding:15px 25px;
+            border:none;
+            border-radius:25px;
+            background-color:#10a37f;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        button:hover{
+            background-color:#0d8a6b;
+        }
+
+        #answer{
+            margin-top:30px;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .suggestions{
+            margin-top:30px;
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:10px;
+            padding:0 20px;
+        }
+
+        .suggestion-btn{
+            background-color:#303030;
+            border:1px solid #444;
+            color:white;
+            padding:10px 15px;
+            border-radius:20px;
+            font-size:14px;
+            cursor:pointer;
+        }
+
+        .suggestion-btn:hover{
+            background-color:#10a37f;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="uses.html">Uses</a>
+    <a href="coding.html">Coding</a>
+    <a href="image-generator.html">Image Generator</a>
+    <a href="ai.html">AI</a>
+</nav>
+
+<div class="container">
+
+    <h1>Welcome to Coding World!</h1>
+
+    <input type="text" id="question" placeholder="Ask a coding question...">
+    <br>
+
+    <button onclick="answerQuestion()">Ask</button>
+
+    <div class="suggestions">
+        <button class="suggestion-btn" onclick="fillQuestion('What does HTML stand for?')">What does HTML stand for?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What does CSS stand for?')">What does CSS stand for?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What does JS stand for?')">What does JS stand for?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What tag creates a paragraph?')">What tag creates a paragraph?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What tag creates a heading?')">What tag creates a heading?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What tag adds an image?')">What tag adds an image?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What tag creates a link?')">What tag creates a link?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is VS Code?')">What is VS Code?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is a variable?')">What is a variable?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is JavaScript used for?')">What is JavaScript used for?</button>
+    </div>
+
+    <p id="answer"></p>
+
+</div>
+
+<script>
+
+function fillQuestion(question){
+    document.getElementById("question").value = question;
+}
+
+function answerQuestion(){
+
+    let question = document.getElementById("question").value.toLowerCase();
+    let answer = "";
+
+    if(question === "what does html stand for?"){
+        answer = "HTML stands for HyperText Markup Language.";
+    }
+
+    else if(question === "what does css stand for?"){
+        answer = "CSS stands for Cascading Style Sheets.";
+    }
+
+    else if(question === "what does js stand for?"){
+        answer = "JS stands for JavaScript.";
+    }
+
+    else if(question === "what tag creates a paragraph?"){
+        answer = "The <p> tag creates a paragraph.";
+    }
+
+    else if(question === "what tag creates a heading?"){
+        answer = "The <h1> to <h6> tags create headings.";
+    }
+
+    else if(question === "what tag adds an image?"){
+        answer = "The <img> tag adds an image.";
+    }
+
+    else if(question === "what tag creates a link?"){
+        answer = "The <a> tag creates a link.";
+    }
+
+    else if(question === "what is vs code?"){
+        answer = "VS Code is a code editor made by Microsoft.";
+    }
+
+    else if(question === "what is a variable?"){
+        answer = "A variable stores data in programming.";
+    }
+
+    else if(question === "what is javascript used for?"){
+        answer = "JavaScript is used to make websites interactive.";
+    }
+
+    else{
+        answer = "Sorry, I don't know that coding answer yet.";
+    }
+
+    document.getElementById("answer").innerText = answer;
+}
+
+</script>
+
+</body>
+</html>

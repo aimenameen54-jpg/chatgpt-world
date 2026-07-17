@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#212121;
+            color:white;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#171717;
+            padding:20px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 25px;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:#10a37f;
+        }
+
+        .container{
+            margin-top:80px;
+        }
+
+        h1{
+            font-size:60px;
+        }
+
+        #mic{
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            border:none;
+            background-color:#10a37f;
+            color:white;
+            font-size:70px;
+            cursor:pointer;
+            margin-top:40px;
+        }
+
+        #mic:hover{
+            transform:scale(1.05);
+        }
+
+        #status{
+            margin-top:30px;
+            font-size:24px;
+        }
+
+        .suggestions{
+            margin-top:40px;
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:10px;
+            padding:0 20px;
+        }
+
+        .suggestion{
+            background-color:#303030;
+            padding:12px 18px;
+            border-radius:20px;
+            border:1px solid #444;
+            font-size:14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="uses.html">Uses</a>
+    <a href="coding.html">Coding</a>
+    <a href="image-generator.html">Image Generator</a>
+    <a href="ai.html">AI</a>
+</nav>
+
+<div class="container">
+
+    <h1>Talk to AI</h1>
+
+    <button id="mic" onclick="startListening()">🎤</button>
+
+    <p id="status">Click the microphone to begin.</p>
+
+    <div class="suggestions">
+        <div class="suggestion">Who is the president of the US?</div>
+        <div class="suggestion">What is the tallest building?</div>
+        <div class="suggestion">What is the capital of Pakistan?</div>
+        <div class="suggestion">What is the smallest country?</div>
+        <div class="suggestion">Who invented the light bulb?</div>
+        <div class="suggestion">What is the largest planet?</div>
+        <div class="suggestion">What is the fastest land animal?</div>
+        <div class="suggestion">How many continents are there?</div>
+        <div class="suggestion">What is the tallest mountain?</div>
+        <div class="suggestion">What is the capital of Japan?</div>
+    </div>
+
+</div>
+
+<script>
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+const recognition = new SpeechRecognition();
+
+recognition.lang = "en-US";
+
+function speak(text){
+    const speech = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(speech);
+}
+
+function startListening(){
+    document.getElementById("status").innerText = "Listening...";
+    recognition.start();
+}
+
+recognition.onresult = function(event){
+
+    const question =
+        event.results[0][0].transcript.toLowerCase();
+
+    let answer = "";
+
+    if(question.includes("president of the us")){
+        answer = "The president of the United States is Donald Trump.";
+    }
+
+    else if(question.includes("tallest building")){
+    answer = "The Burj Khalifa is the tallest building in the world.";
+}
+
+    else if(question.includes("capital of pakistan")){
+        answer = "Islamabad is the capital of Pakistan.";
+    }
+
+    else if(question.includes("smallest country")){
+        answer = "Vatican City is the smallest country in the world.";
+    }
+
+    else if(question.includes("invented the light bulb")){
+        answer = "Thomas Edison is commonly credited with inventing the practical light bulb.";
+    }
+
+    else if(question.includes("largest planet")){
+        answer = "Jupiter is the largest planet in our solar system.";
+    }
+
+    else if(question.includes("fastest land animal")){
+        answer = "The cheetah is the fastest land animal.";
+    }
+
+    else if(question.includes("how many continents")){
+        answer = "There are 7 continents on Earth.";
+    }
+
+    else if(question.includes("tallest mountain")){
+        answer = "Mount Everest is the tallest mountain in the world.";
+    }
+
+    else if(question.includes("capital of japan")){
+        answer = "Tokyo is the capital of Japan.";
+    }
+
+    else{
+        answer = "Sorry, I don't know that yet.";
+    }
+
+    document.getElementById("status").innerText =
+        "AI: " + answer;
+
+    speak(answer);
+};
+
+recognition.onerror = function(){
+    document.getElementById("status").innerText =
+        "I couldn't hear you. Try again.";
+};
+
+window.onload = function(){
+    speak("Hello! How can I help you today?");
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image World</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#212121;
+            color:white;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#171717;
+            padding:20px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 20px;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:#10a37f;
+        }
+
+        .container{
+            margin-top:100px;
+        }
+
+        h1{
+            font-size:60px;
+        }
+
+        input{
+            width:400px;
+            padding:15px;
+            font-size:18px;
+            border:none;
+            border-radius:25px;
+            outline:none;
+        }
+
+        button{
+            padding:15px 25px;
+            font-size:18px;
+            border:none;
+            border-radius:25px;
+            background-color:#10a37f;
+            color:white;
+            cursor:pointer;
+            margin-left:10px;
+        }
+
+        button:hover{
+            background-color:#0d8c6d;
+        }
+
+        img{
+            margin-top:40px;
+            width:400px;
+            max-width:90%;
+            border-radius:20px;
+            display:none;
+            margin-left:auto;
+            margin-right:auto;
+        }
+
+        #message{
+            margin-top:20px;
+            font-size:22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="uses.html">Uses</a>
+        <a href="coding.html">Coding</a>
+        <a href="image-generator.html">Image Generator</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to Image World!</h1>
+
+        <input type="text" id="prompt" placeholder="Type: cat, dog, dragon, car, castle">
+        <button onclick="generateImage()">Generate</button>
+
+        <p id="message"></p>
+
+        <img id="generatedImage">
+    </div>
+
+    <script>
+        function generateImage() {
+
+            let prompt = document.getElementById("prompt").value.toLowerCase();
+            let image = document.getElementById("generatedImage");
+            let message = document.getElementById("message");
+
+            if(prompt == "cat"){
+                image.src = "cat.jpeg";
+                image.style.display = "block";
+                message.innerHTML = "Generated a cat image!";
+            }
+
+            else if(prompt == "dog"){
+                image.src = "dog.jpeg";
+                image.style.display = "block";
+                message.innerHTML = "Generated a dog image!";
+            }
+
+            else if(prompt == "dragon"){
+                image.src = "dragon.jpeg";
+                image.style.display = "block";
+                message.innerHTML = "Generated a dragon image!";
+            }
+
+            else if(prompt == "car"){
+                image.src = "car.jpeg";
+                image.style.display = "block";
+                message.innerHTML = "Generated a car image!";
+            }
+
+            else if(prompt == "castle"){
+                image.src = "castle.jpeg";
+                image.style.display = "block";
+                message.innerHTML = "Generated a castle image!";
+            }
+
+            else{
+                image.style.display = "none";
+                message.innerHTML = "Sorry, I only know: cat, dog, dragon, car, and castle.";
+            }
+        }
+    </script>
+
+</body>
+</html>

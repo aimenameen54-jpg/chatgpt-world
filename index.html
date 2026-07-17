@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT World</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#212121;
+            color:white;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#171717;
+            padding:20px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 25px;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:#10a37f;
+        }
+
+        .container{
+            margin-top:100px;
+        }
+
+        h1{
+            font-size:60px;
+        }
+
+        input{
+            width:500px;
+            max-width:80%;
+            padding:15px;
+            border:none;
+            border-radius:25px;
+            font-size:18px;
+            margin-top:20px;
+        }
+
+        button{
+            padding:15px 25px;
+            border:none;
+            border-radius:25px;
+            background-color:#10a37f;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        button:hover{
+            background-color:#0d8a6b;
+        }
+
+        #answer{
+            margin-top:30px;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .suggestions{
+            margin-top:30px;
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:10px;
+            padding:0 20px;
+        }
+
+        .suggestion-btn{
+            background-color:#303030;
+            border:1px solid #444;
+            color:white;
+            padding:10px 15px;
+            border-radius:20px;
+            font-size:14px;
+            cursor:pointer;
+        }
+
+        .suggestion-btn:hover{
+            background-color:#10a37f;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="uses.html">Uses</a>
+    <a href="coding.html">Coding</a>
+    <a href="image-generator.html">Image Generator</a>
+    <a href="ai.html">AI</a>
+</nav>
+
+<div class="container">
+
+    <h1>Welcome to ChatGPT World!</h1>
+
+    <input type="text" id="question" placeholder="Ask anything...">
+    <br>
+
+    <button onclick="answerQuestion()">Ask</button>
+
+    <div class="suggestions">
+        <button class="suggestion-btn" onclick="fillQuestion('Who is the president of the US?')">Who is the president of the US?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the tallest building?')">What is the tallest building?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the capital of Pakistan?')">What is the capital of Pakistan?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the smallest country?')">What is the smallest country?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('Who invented the light bulb?')">Who invented the light bulb?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the largest planet?')">What is the largest planet?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the fastest land animal?')">What is the fastest land animal?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('How many continents are there?')">How many continents are there?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the tallest mountain in the world?')">What is the tallest mountain in the world?</button>
+
+        <button class="suggestion-btn" onclick="fillQuestion('What is the capital of Japan?')">What is the capital of Japan?</button>
+    </div>
+
+    <p id="answer"></p>
+
+</div>
+
+<script>
+
+function fillQuestion(question) {
+    document.getElementById("question").value = question;
+}
+
+function answerQuestion() {
+
+    let question = document.getElementById("question").value.toLowerCase();
+    let answer = "";
+
+    if (question === "who is the president of the us?" || question === "who is the president of us?") {
+        answer = "The president of the United States is Donald Trump.";
+    }
+
+    else if (question === "what is the tallest building?") {
+    answer = "The Burj Khalifa is the tallest building in the world.";
+}
+
+    else if (question === "what is the capital of pakistan?") {
+        answer = "Islamabad is the capital of Pakistan.";
+    }
+
+    else if (question === "what is the smallest country?") {
+        answer = "Vatican City is the smallest country in the world.";
+    }
+
+    else if (question === "who invented the light bulb?") {
+        answer = "Thomas Edison is commonly credited with inventing the practical light bulb.";
+    }
+
+    else if (question === "what is the largest planet?") {
+        answer = "Jupiter is the largest planet in our solar system.";
+    }
+
+    else if (question === "what is the fastest land animal?") {
+        answer = "The cheetah is the fastest land animal.";
+    }
+
+    else if (question === "how many continents are there?") {
+        answer = "There are 7 continents on Earth.";
+    }
+
+    else if (question === "what is the tallest mountain in the world?") {
+        answer = "Mount Everest is the tallest mountain in the world.";
+    }
+
+    else if (question === "what is the capital of japan?") {
+        answer = "Tokyo is the capital of Japan.";
+    }
+
+    else {
+        answer = "Sorry, I don't know that yet.";
+    }
+
+    document.getElementById("answer").innerText = answer;
+}
+
+</script>
+
+</body>
+</html>
